@@ -4,6 +4,7 @@ tushare.txt
 tiingo.txt
 *.db
 *.lock
+public/raw/
 .venv/
 __pycache__/
 .DS_Store

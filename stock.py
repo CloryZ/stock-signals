@@ -335,7 +335,7 @@ def financial(db, w, debt):
     return c[:2] in ('60', '61', '62', '63', '64', '67') if c else bool(debt and debt >= .85 and not db.execute('select 1 from op where symbol=?', (w['id'],)).fetchone())
 SIC = {}
 
-REVENUE = ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'RegulatedAndUnregulatedOperatingRevenue', 'SalesRevenueNet')
+REVENUE = ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'RegulatedAndUnregulatedOperatingRevenue', 'SalesRevenueNet', 'RevenuesNetOfInterestExpense')      # 最后一个: 银行和券商
 PROFIT = ('NetIncomeLoss', 'NetIncomeLossAvailableToCommonStockholdersBasic', 'ProfitLoss')
 
 def one_name(g):
@@ -411,8 +411,8 @@ def grade(db, sid):
             if o: rev0, ni0 = o[2], o[3]
         yr = rev / rev0 - 1 if rev0 and rev0 > 0 else None
         yn = ni / ni0 - 1 if ni0 and ni0 > 0 else None
-        m, dm = ni / rev, (ni / rev - ni0 / rev0) if rev0 and ni0 is not None else None
-        cash = cfo / ni if cfo is not None and ni > 0 and ni / rev > .01 else None      # 亏损或利润接近零时, 这个比值没有意义
+        m = ni / rev if rev else None; dm = m - ni0 / rev0 if rev and rev0 and ni0 is not None else None      # 还没有营收的公司没有净利率
+        cash = cfo / ni if cfo is not None and ni > 0 and rev and ni / rev > .01 else None      # 亏损或利润接近零时, 这个比值没有意义
         step = lambda x, lo, hi: 0 if x is None else 1 if x > hi else -1 if x < lo else 0
         v = [step(yr, -.05, .05), step(yn, -.05, .05), step(dm, -.005, .005), step(cash, .5, 1) if cash is not None else -1 if cfo is not None and cfo < 0 else 0]      # 改看经营现金流是流入还是流出
         t = sum(v)

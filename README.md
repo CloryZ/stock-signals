@@ -1,5 +1,7 @@
 # 个股分析 · Stock analysis
 
+**在线版 · Live site: https://cloryz.github.io/stock-signals/** （仅美股，US stocks only）
+
 在自己电脑上运行的股票分析网页，支持美股和沪深 A 股，中英文可切换。仅供学习，不构成投资建议。
 
 A stock analysis page that runs on your own computer. It covers US and mainland China stocks, in Chinese and English. For learning only, not investment advice.
@@ -36,7 +38,7 @@ python3 -m venv .venv
 | A 股公告 | 巨潮资讯 |
 | 无风险利率 | 美国三个月国债利率（TB3MS），存于 `rf.json` |
 
-股价数据不能转发，所以仓库里没有股价，也没有在线演示；运行时由程序下载到本机。
+股价数据不能转发，所以仓库和在线版里都没有股价。本机版运行时由程序下载到本机；在线版的股价图由 TradingView 提供，完整版使用访客自己的密钥，在访客的浏览器里计算。
 
 ## 检验结果
 
@@ -61,5 +63,7 @@ python3 -m venv .venv
 | `long.py`、`risk.py` | 长线表现、估值、CAPM、VaR |
 | `model.py`、`train.py`、`model.json` | 概率模型及其训练 |
 | `peers.py`、`news.py` | 同行对比、公告 |
-| `site/index.html` | 网页 |
+| `site/index.html` | 本机版网页，由 `source/page.py` 生成 |
+| `docs/` | 在线版网站，由 `public/build.py` 和 `public/page.py` 生成 |
+| `public/` | 在线版的数据整理和专用代码 |
 | `checks/`、`exam.py`、`grow.py` | 检验用的脚本，需要自行下载股价数据后才能运行 |
