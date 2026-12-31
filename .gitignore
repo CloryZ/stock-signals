@@ -1,0 +1,9 @@
+# 密钥和下载的股价数据只留在自己电脑上
+key.txt
+tushare.txt
+tiingo.txt
+*.db
+*.lock
+.venv/
+__pycache__/
+.DS_Store
